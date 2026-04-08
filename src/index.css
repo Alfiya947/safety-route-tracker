@@ -1,0 +1,81 @@
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#0B0F1A] text-slate-200 antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply backdrop-blur-md bg-white/10 border border-white/20 shadow-xl;
+  }
+  
+  .glass-dark {
+    @apply backdrop-blur-xl bg-black/40 border border-white/10 shadow-2xl;
+  }
+
+  .glass-button {
+    @apply glass hover:bg-white/20 active:scale-95 transition-all duration-300;
+  }
+}
+
+@layer utilities {
+  .animate-glow-purple {
+    animation: glow-purple 2s infinite alternate;
+  }
+  
+  .animate-glow-green {
+    animation: glow-green 2s infinite alternate;
+  }
+  
+  .animate-glow-red {
+    animation: glow-red 1.5s infinite alternate;
+  }
+
+  .animate-pulse-double {
+    animation: pulse-double 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes glow-purple {
+    from { shadow: 0 0 5px #8B5CF6, 0 0 10px #8B5CF6; }
+    to { box-shadow: 0 0 20px #8B5CF6, 0 0 40px #7C3AED; }
+  }
+
+  @keyframes glow-green {
+    from { box-shadow: 0 0 5px #10B981, 0 0 10px #10B981; }
+    to { box-shadow: 0 0 20px #10B981, 0 0 40px #059669; }
+  }
+
+  @keyframes glow-red {
+    from { box-shadow: 0 0 5px #EF4444, 0 0 10px #EF4444; }
+    to { box-shadow: 0 0 20px #EF4444, 0 0 50px #DC2626; }
+  }
+
+  @keyframes pulse-double {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+  }
+
+  @keyframes slide-up {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .circular-progress {
+    transition: stroke-dashoffset 0.8s ease-out;
+  }
+
+  .map-tiles-dark {
+    filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+  }
+}
